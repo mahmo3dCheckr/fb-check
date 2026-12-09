@@ -46,6 +46,8 @@ from playwright.sync_api import sync_playwright
 PAGES = [
     ("medskyairways", "Medsky Airways"),
     ("masarat.ly", "Masarat Fintech"),
+    ("andalusbnak", "Andalus Bank"),
+    ("ah.alkhitouni", "اللواء عبد الحكيم الخيتوني"),
 ]
 
 AD_LIBRARY_URL = (
