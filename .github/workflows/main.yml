@@ -1,0 +1,45 @@
+name: FB Verification Check
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"   # every 10 minutes
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fb-verify
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Playwright
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+
+      - name: Run check
+        env:
+          FB_BOT_TOKEN: ${{ secrets.FB_BOT_TOKEN }}
+          FB_CHAT_ID: ${{ secrets.FB_CHAT_ID }}
+          TZ: Africa/Tripoli
+        run: python fb_verify_check.py
+
+      - name: Save state
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add fb_verify_state.json
+          git diff --cached --quiet || git commit -m "Update verification state"
+          git pull --rebase
+          git push
