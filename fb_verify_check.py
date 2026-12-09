@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Facebook Verification Badge Checker V1.1 (via Meta Ad Library)
+Facebook Verification Badge Checker V1.2 (via Meta Ad Library)
 ---------------------------------------------------------------
 Checks whether each Facebook page shows the blue verification badge,
 by typing its page name in the Ad Library search box and reading the
@@ -178,7 +178,10 @@ def main():
     elif changes:
         lines = [f"🚨 تغيّر في توثيق صفحات فيسبوك - {now}", ""]
         for u in changes:
-            lines.append(f"@{u}: {LABELS_AR[old[u]]} ← {LABELS_AR[results[u]]}")
+            lines.append(f"📌 @{u}")
+            lines.append(f"قبل: {ICONS[old[u]]} {LABELS_AR[old[u]]}")
+            lines.append(f"الآن: {ICONS[results[u]]} {LABELS_AR[results[u]]}")
+            lines.append("")
         send_telegram("\n".join(lines))
 
     STATE_FILE.write_text(json.dumps(results, ensure_ascii=False, indent=2), encoding="utf-8")
